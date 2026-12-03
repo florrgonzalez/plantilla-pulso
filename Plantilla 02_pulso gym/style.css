@@ -1,0 +1,1593 @@
+
+/* ========================================
+   PULSO — FITNESS CLUB
+   Main stylesheet
+======================================== */
+
+/* VARIABLES */
+
+:root {
+  --black: #111210;
+  --black-soft: #191a17;
+  --black-card: #20211e;
+  --white: #f5f5f0;
+  --gray: #a3a49c;
+  --lime: #d8ff38;
+  --line: rgba(255,255,255,.16);
+
+  --font-title: "Barlow Condensed", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+
+  --container: 1240px;
+}
+
+/* RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 85px;
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+}
+
+body, button, input {
+  font-family: var(--font-body);
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.container {
+  width: min(var(--container), calc(100% - 80px));
+  margin: 0 auto;
+}
+
+.section {
+  padding: 120px 0;
+}
+
+.section-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  color: var(--lime);
+  margin-bottom: 22px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  line-height: .92;
+  letter-spacing: -.5px;
+}
+
+h2 {
+  font-size: clamp(48px, 6vw, 82px);
+}
+
+h2 span {
+  color: var(--lime);
+}
+
+p {
+  color: var(--gray);
+  line-height: 1.8;
+  font-size: 14px;
+}
+
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  height: 82px;
+  background: var(--black);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: var(--font-title);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: -1px;
+}
+
+.logo span,
+.footer-logo span {
+  color: var(--lime);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 35px;
+}
+
+.nav-links > a {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  transition: color .3s;
+}
+
+.nav-links > a:hover {
+  color: var(--lime);
+}
+
+.nav-links .nav-cta {
+  background: var(--lime);
+  color: var(--black);
+  padding: 15px 20px;
+  transition: background .3s, transform .3s;
+}
+
+.nav-links .nav-cta:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+
+.menu-toggle {
+  display: none;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+.btn {
+  min-height: 54px;
+  padding: 0 25px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: .3s;
+}
+
+.btn-primary {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.btn-primary:hover {
+  background: var(--white);
+  transform: translateY(-3px);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255,255,255,.6);
+  color: var(--white);
+}
+
+.btn-outline:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-dark {
+  background: var(--black);
+  color: var(--lime);
+}
+
+.btn-dark:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+.btn-outline-dark {
+  border: 1px solid var(--black);
+  color: var(--black);
+}
+
+.btn-outline-dark:hover {
+  background: var(--black);
+  color: var(--white);
+}
+
+
+/* ========================================
+   HERO
+======================================== */
+
+.hero {
+  min-height: 690px;
+  height: min(780px, calc(100vh - 82px));
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #191a17;
+}
+
+.hero-image {
+  position: absolute;
+  inset: 0;
+  background-image: url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=2000&q=90");
+  background-size: cover;
+  background-position: center 45%;
+  opacity: .58;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(17,18,16,.98) 0%,
+    rgba(17,18,16,.86) 35%,
+    rgba(17,18,16,.30) 100%
+  );
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding-top: 30px;
+}
+
+.hero-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--lime);
+  border-radius: 50%;
+  box-shadow: 0 0 12px var(--lime);
+}
+
+.hero h1 {
+  font-size: clamp(76px, 10vw, 142px);
+  font-weight: 900;
+  line-height: .79;
+  letter-spacing: -3px;
+  margin-bottom: 35px;
+}
+
+.hero h1 span {
+  color: var(--lime);
+}
+
+.hero-content > p {
+  max-width: 420px;
+  color: #d0d0c9;
+  margin-bottom: 30px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 600px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: rgba(255,255,255,.65);
+}
+
+.hero-side-text {
+  position: absolute;
+  z-index: 2;
+  right: 35px;
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+
+/* ========================================
+   STATS
+======================================== */
+
+.stats {
+  background: var(--lime);
+  color: var(--black);
+  padding: 32px 0;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 5px 25px;
+  border-right: 1px solid rgba(17,18,16,.25);
+}
+
+.stat-item:first-child {
+  padding-left: 0;
+}
+
+.stat-item:last-child {
+  border: none;
+}
+
+.stat-item strong {
+  font-family: var(--font-title);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.stat-item span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   ABOUT
+======================================== */
+
+.about {
+  background: var(--black);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 100px;
+}
+
+.about-image {
+  position: relative;
+  height: 570px;
+}
+
+.about-image img {
+  filter: grayscale(100%);
+}
+
+.image-tag {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 200px;
+  padding: 23px;
+  background: var(--lime);
+  color: var(--black);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.image-tag span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.image-tag strong {
+  font-family: var(--font-title);
+  font-size: 23px;
+}
+
+.about-content h2 {
+  margin-bottom: 30px;
+}
+
+.about-content p {
+  max-width: 440px;
+  margin-bottom: 15px;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--lime);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  transition: color .3s;
+}
+
+.text-link:hover {
+  color: var(--lime);
+}
+
+
+/* ========================================
+   TRAINING
+======================================== */
+
+.training-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 15px;
+}
+
+.training-card {
+  position: relative;
+  height: 420px;
+  overflow: hidden;
+  background: var(--black-card);
+  grid-column: span 2;
+}
+
+.training-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    0deg,
+    rgba(0,0,0,.95) 0%,
+    rgba(0,0,0,.35) 45%,
+    transparent 100%
+  );
+}
+
+.training-card img {
+  transition: transform .6s;
+  filter: grayscale(30%);
+}
+
+.training-card:hover img {
+  transform: scale(1.06);
+}
+
+.training-card-content {
+  position: absolute;
+  z-index: 2;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 28px;
+}
+
+.training-card-content > span {
+  font-size: 9px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: var(--lime);
+}
+
+.training-card h3 {
+  font-size: 37px;
+  margin: 12px 0;
+}
+
+.training-card p {
+  color: #ddd;
+  font-size: 12px;
+  margin-bottom: 17px;
+}
+
+.training-card a {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.training-card a:hover {
+  color: var(--lime);
+}
+
+.training-main {
+  grid-row: auto;
+  height: 420px;
+  grid-column: span 2;
+}
+.training-feature {
+  grid-column: span 3;
+}
+/* Cuando hay 5 tarjetas, las dos últimas ocupan media fila cada una */
+.training-card:nth-child(4):nth-last-child(2),
+.training-card:nth-child(5):last-child {
+  grid-column: span 3;
+}
+
+/* ========================================
+   STATEMENT
+======================================== */
+
+.statement {
+  padding: 110px 0;
+  background: var(--lime);
+  color: var(--black);
+  text-align: center;
+}
+
+.statement-content > span {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 800;
+}
+
+.statement h2 {
+  font-size: clamp(65px, 9vw, 125px);
+  margin: 25px 0 35px;
+}
+
+.statement h2 span {
+  color: var(--white);
+}
+
+
+/* ========================================
+   FACILITIES
+======================================== */
+
+.facilities {
+  background: var(--black);
+}
+
+.facilities-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  grid-template-rows: 250px 250px;
+  gap: 15px;
+}
+
+.facilities-grid > div {
+  position: relative;
+  overflow: hidden;
+}
+
+.facilities-grid img {
+  transition: transform .5s;
+  filter: grayscale(35%);
+}
+
+.facilities-grid > div:hover img {
+  transform: scale(1.05);
+}
+
+.facility-large {
+  grid-row: span 2;
+}
+
+.facilities-grid span {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+
+/* ========================================
+   SCHEDULE
+======================================== */
+
+.schedule {
+  background: var(--black-soft);
+}
+
+.schedule-table {
+  border-top: 1px solid var(--line);
+}
+
+.schedule-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  align-items: center;
+  padding: 24px 20px;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  transition: background .3s;
+}
+
+.schedule-row:not(.schedule-header):hover {
+  background: var(--black-card);
+}
+
+.schedule-row strong {
+  font-family: var(--font-title);
+  font-size: 25px;
+}
+
+.schedule-row span {
+  color: var(--gray);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.schedule-header {
+  color: var(--lime);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.schedule-header span {
+  color: var(--lime);
+}
+
+.schedule-note,
+.plans-note {
+  margin-top: 18px;
+  font-size: 10px;
+}
+
+
+/* ========================================
+   COACHES
+======================================== */
+
+.coaches {
+  background: var(--black);
+}
+
+.coaches-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.coach-card img {
+  height: 390px;
+  filter: grayscale(100%);
+  transition: filter .4s;
+}
+
+.coach-card:hover img {
+  filter: grayscale(0%);
+}
+
+.coach-card > div {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.coach-card span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: var(--lime);
+}
+
+.coach-card h3 {
+  font-size: 29px;
+  margin-top: 10px;
+}
+
+
+/* ========================================
+   PLANS
+======================================== */
+
+.plans {
+  background: var(--white);
+  color: var(--black);
+}
+
+.plans .section-label {
+  color: #657d00;
+}
+
+.plans .section-heading > p {
+  color: #666;
+}
+
+.plans h2 span {
+  color: #839e00;
+}
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  align-items: stretch;
+}
+
+.plan-card {
+  position: relative;
+  padding: 38px 30px;
+  border: 1px solid #d5d5ce;
+  display: flex;
+  flex-direction: column;
+  min-height: 430px;
+}
+
+.plan-number {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #777;
+}
+
+.plan-card h3 {
+  font-size: 43px;
+  margin: 22px 0 12px;
+}
+
+.plan-card p {
+  color: #666;
+  font-size: 12px;
+  min-height: 55px;
+}
+
+.plan-card ul {
+  list-style: none;
+  margin: 25px 0 30px;
+  flex: 1;
+}
+
+.plan-card li {
+  font-size: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.plan-card li::before {
+  content: "↗";
+  margin-right: 10px;
+  color: #829d00;
+  font-weight: 800;
+}
+
+.plan-card .btn {
+  width: 100%;
+}
+
+.plan-featured {
+  background: var(--lime);
+  border-color: var(--lime);
+  transform: translateY(-12px);
+}
+
+.plan-featured .plan-number {
+  color: #333;
+}
+
+.plan-featured p {
+  color: #444;
+}
+
+.plan-featured li {
+  border-color: rgba(0,0,0,.18);
+}
+
+.plan-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--black);
+  color: var(--lime);
+  padding: 10px 14px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.plans-note {
+  color: #777;
+}
+
+
+/* ========================================
+   TESTIMONIALS
+======================================== */
+
+.testimonials {
+  background: var(--black-soft);
+  text-align: center;
+}
+
+.testimonial-content {
+  max-width: 850px;
+  margin: 30px auto 0;
+}
+
+.quote-mark {
+  font-family: Georgia, serif;
+  color: var(--lime);
+  font-size: 100px;
+  line-height: 1;
+}
+
+.testimonial-content h2 {
+  font-size: clamp(42px, 6vw, 76px);
+  margin-bottom: 25px;
+}
+
+.testimonial-content p {
+  max-width: 540px;
+  margin: 0 auto 25px;
+}
+
+.testimonial-content > strong {
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.testimonial-content > strong span {
+  color: var(--lime);
+}
+
+
+/* ========================================
+   FAQ
+======================================== */
+
+.faq {
+  background: var(--black);
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 100px;
+}
+
+.faq-grid h2 {
+  margin-bottom: 25px;
+}
+
+.faq-grid > div:first-child p {
+  max-width: 320px;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq-list details:first-child {
+  border-top: 1px solid var(--line);
+}
+
+.faq-list summary {
+  padding: 23px 0;
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: "+";
+  color: var(--lime);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.faq-list details[open] summary::after {
+  content: "−";
+}
+
+.faq-list details p {
+  padding: 0 35px 22px 0;
+  font-size: 12px;
+}
+
+
+/* ========================================
+   CONTACT
+======================================== */
+
+.contact {
+  background: var(--lime);
+  color: var(--black);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 100px;
+  align-items: center;
+}
+
+.contact .section-label {
+  color: #455500;
+}
+
+.contact h2 {
+  font-size: clamp(75px, 10vw, 130px);
+  margin-bottom: 25px;
+}
+
+.contact h2 span {
+  color: var(--white);
+}
+
+.contact-content > p {
+  color: #41472d;
+  max-width: 450px;
+  margin-bottom: 30px;
+}
+
+.contact-info {
+  border-top: 1px solid rgba(0,0,0,.25);
+}
+
+.contact-info > div {
+  padding: 23px 0;
+  border-bottom: 1px solid rgba(0,0,0,.25);
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact-info span {
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  color: #536600;
+}
+
+.contact-info strong,
+.contact-info a {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.contact-info a:hover {
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.footer {
+  background: var(--black);
+  padding: 55px 0 20px;
+}
+
+.footer-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 45px;
+}
+
+.footer-logo {
+  font-family: var(--font-title);
+  font-size: 75px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.footer-main p {
+  font-family: var(--font-title);
+  color: var(--white);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.back-top {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.back-top:hover {
+  color: var(--lime);
+}
+
+.footer-bottom {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--gray);
+}
+
+
+/* ========================================
+   RESPONSIVE — TABLET
+======================================== */
+
+@media (max-width: 1024px) {
+
+  .container {
+    width: calc(100% - 50px);
+  }
+
+  .section {
+    padding: 90px 0;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .nav-links > a {
+    font-size: 10px;
+  }
+
+  .about-grid {
+    gap: 50px;
+  }
+
+  .about-image {
+    height: 480px;
+  }
+
+  .training-card {
+    height: 370px;
+  }
+
+  .training-main {
+    height: 755px;
+  }
+
+  .training-card h3 {
+    font-size: 30px;
+  }
+
+  .faq-grid,
+  .contact-grid {
+    gap: 55px;
+  }
+
+  .coach-card img {
+    height: 320px;
+  }
+}
+
+
+/* ========================================
+   RESPONSIVE — MOBILE
+======================================== */
+
+@media (max-width: 768px) {
+
+  .container {
+    width: calc(100% - 40px);
+  }
+
+  .section {
+    padding: 75px 0;
+  }
+
+  h2 {
+    font-size: 55px;
+  }
+
+
+  /* HEADER */
+
+  .header {
+    height: 70px;
+  }
+
+  .logo {
+    font-size: 32px;
+  }
+
+  .menu-toggle {
+    display: flex;
+    width: 42px;
+    height: 42px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    background: transparent;
+    z-index: 1002;
+  }
+
+  .menu-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--white);
+    transition: transform .3s;
+  }
+
+  .menu-toggle.active span:first-child {
+    transform: translateY(4.5px) rotate(45deg);
+  }
+
+  .menu-toggle.active span:last-child {
+    transform: translateY(-4.5px) rotate(-45deg);
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 69px;
+    left: 0;
+    right: 0;
+    background: var(--black);
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height .35s, opacity .3s, padding .3s, visibility .3s;
+  }
+
+  .nav-links.open {
+    max-height: 500px;
+    opacity: 1;
+    visibility: visible;
+    padding: 15px 20px 25px;
+  }
+
+  .nav-links > a {
+    padding: 17px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .nav-links .nav-cta {
+    text-align: center;
+    margin-top: 15px;
+    border: none;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    height: auto;
+    min-height: 700px;
+    padding: 95px 0 120px;
+  }
+
+  .hero-image {
+    background-position: 58% center;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(17,18,16,.95),
+      rgba(17,18,16,.65)
+    );
+  }
+
+  .hero-content {
+    padding-top: 0;
+  }
+
+  .hero-label {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+    margin-bottom: 28px;
+  }
+
+  .hero h1 {
+    font-size: clamp(70px, 15vw, 110px);
+    letter-spacing: -2px;
+    margin-bottom: 30px;
+  }
+
+  .hero-content > p {
+    max-width: 340px;
+    font-size: 13px;
+  }
+
+  .hero-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 300px;
+  }
+
+  .hero-bottom {
+    top: auto;
+    bottom: -80px;
+    flex-direction: column;
+    gap: 10px;
+    font-size: 8px;
+  }
+
+  .hero-side-text {
+    display: none;
+  }
+
+
+  /* STATS */
+
+  .stats {
+    padding: 25px 0;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 25px;
+  }
+
+  .stat-item {
+    padding: 5px 15px;
+  }
+
+  .stat-item:nth-child(2) {
+    border-right: none;
+  }
+
+  .stat-item:nth-child(3) {
+    padding-left: 0;
+  }
+
+  .stat-item strong {
+    font-size: 40px;
+  }
+
+  .stat-item span {
+    font-size: 8px;
+  }
+
+
+  /* ABOUT */
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .about-image {
+    height: 430px;
+  }
+
+  .about-content h2 {
+    font-size: 58px;
+  }
+
+
+  /* SECTION HEADINGS */
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 35px;
+  }
+
+  .section-heading h2 {
+    font-size: 58px;
+  }
+
+  .section-heading > p {
+    max-width: 330px;
+  }
+
+
+  /* TRAINING - MOBILE */
+.training-grid {
+  grid-template-columns: 1fr;
+  gap: 15px;
+}
+
+.training-card,
+.training-main,
+.training-feature {
+  grid-column: 1;
+  grid-row: auto;
+  height: 420px;
+}
+
+  .training-main {
+    grid-column: span 2;
+    height: 470px;
+  }
+
+  .training-card-content {
+    padding: 18px;
+  }
+
+  .training-card h3 {
+    font-size: 29px;
+  }
+
+  .training-card p {
+    font-size: 11px;
+  }
+
+  .training-card-content > span {
+    font-size: 8px;
+  }
+
+
+  /* STATEMENT */
+
+  .statement {
+    padding: 85px 0;
+  }
+
+  .statement h2 {
+    font-size: 70px;
+  }
+
+
+  /* FACILITIES */
+
+  .facilities-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 260px 180px;
+    gap: 10px;
+  }
+
+  .facility-large {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .facilities-grid span {
+    font-size: 9px;
+    left: 12px;
+    bottom: 12px;
+  }
+
+
+  /* SCHEDULE */
+
+  .schedule-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    padding: 19px 8px;
+  }
+
+  .schedule-row strong {
+    font-size: 22px;
+  }
+
+  .schedule-row span {
+    font-size: 9px;
+  }
+
+  .schedule-row span:last-child {
+    grid-column: 2;
+  }
+
+  .schedule-header {
+    display: none;
+  }
+
+
+  /* COACHES */
+
+  .coaches-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 12px;
+  }
+
+  .coach-card img {
+    height: 260px;
+  }
+
+  .coach-card h3 {
+    font-size: 23px;
+  }
+
+  .coach-card span {
+    font-size: 8px;
+  }
+
+  .coach-card:last-child {
+    grid-column: span 2;
+  }
+
+  .coach-card:last-child img {
+    height: 350px;
+  }
+
+
+  /* PLANS */
+
+  .plans-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .plan-card {
+    min-height: auto;
+    padding: 30px 25px;
+  }
+
+  .plan-featured {
+    transform: none;
+  }
+
+  .plan-card p {
+    min-height: auto;
+  }
+
+
+  /* TESTIMONIALS */
+
+  .testimonial-content h2 {
+    font-size: 48px;
+  }
+
+  .testimonial-content p {
+    font-size: 13px;
+  }
+
+
+  /* FAQ */
+
+  .faq-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .faq-grid h2 {
+    font-size: 65px;
+  }
+
+  .faq-list summary {
+    font-size: 12px;
+  }
+
+
+  /* CONTACT */
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+  }
+
+  .contact h2 {
+    font-size: 95px;
+  }
+
+
+  /* FOOTER */
+
+  .footer-main {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+  }
+
+  .footer-logo {
+    font-size: 65px;
+  }
+
+  .footer-bottom {
+    gap: 15px;
+    font-size: 8px;
+  }
+
+}
+
+
+/* ========================================
+   RESPONSIVE — SMALL MOBILE
+======================================== */
+
+@media (max-width: 380px) {
+
+  .container {
+    width: calc(100% - 30px);
+  }
+
+  .hero h1 {
+    font-size: 65px;
+  }
+
+  .hero-label {
+    font-size: 7px;
+  }
+
+  .training-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .training-card,
+  .training-main,
+  .training-feature {
+    grid-column: auto;
+    height: 390px;
+  }
+
+  .training-main {
+    height: 450px;
+  }
+
+  .coaches-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .coach-card:last-child {
+    grid-column: auto;
+  }
+
+  .coach-card img,
+  .coach-card:last-child img {
+    height: 350px;
+  }
+
+  .contact h2 {
+    font-size: 78px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+  }
+
+}
